@@ -1,0 +1,414 @@
+* {
+  margin: 0;
+  padding: 0;
+  
+}
+
+/* Custom styles for enhanced visuals */
+.modal-content {
+  border-radius: 15px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+  background: linear-gradient(90deg, #28a745, #218838);
+  color: white;
+  border-top-left-radius: 15px;
+  border-top-right-radius: 15px;
+}
+
+.modal-title {
+  font-weight: 600;
+}
+
+.btn-success {
+  background: linear-gradient(90deg, #28a745, #34d058);
+  border: none;
+  transition: transform 0.2s ease-in-out;
+}
+
+.btn-success:hover {
+  transform: scale(1.05);
+}
+
+.form-control:focus {
+  border-color: #28a745;
+  box-shadow: 0 0 8px rgba(40, 167, 69, 0.3);
+}
+
+/* Loading spinner */
+.loading-spinner {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2000;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid #f3f3f3;
+  border-top: 5px solid #28a745;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* OTP success popup */
+#otpSuccessModal .modal-content {
+  background: #e6f4ea;
+  text-align: center;
+}
+
+#otpSuccessModal .modal-body {
+  padding: 2rem;
+}
+
+.success-icon {
+  font-size: 3rem;
+  color: #28a745;
+}
+
+/* OTP input styling */
+#otpInput {
+  font-size: 1.5rem;
+  letter-spacing: 0.5rem;
+  text-align: center;
+}
+
+/* Carousel styling */
+.carousel {
+  max-width: 1513px; /* Match desired width */
+  margin: 0 auto; /* Center carousel */
+}
+
+.carousel-inner {
+  width: 1513px; /* Fixed width for carousel container */
+  height: 400px; /* Match desired height */
+  background: #f8f9fa; /* Light background for empty space */
+}
+
+
+/* Card text styling */
+.card-text {
+  font-size: 0.95rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1600px) {
+  .carousel {
+    max-width: 100%; /* Full width on smaller screens */
+  }
+  .carousel-inner {
+    width: 100%; /* Scale to container width */
+  }
+  .carousel-item img {
+    width: 100%; /* Scale to container width */
+    height: 100%; /* Take full height of parent */
+    object-fit: contain; /* Ensure image fits within the box */
+  }
+}
+
+@media (max-width: 768px) {
+  .carousel-inner {
+    height: 250px; /* Reduce height for mobile */
+  }
+  .carousel-item img {
+    height: 100%; /* Adjust image height for mobile */
+    object-fit: contain; /* Ensure image fits within the box */
+  }
+}
+
+:root {
+  --primary-color: #28a745;
+  --secondary-color: #1c2526;
+  --text-color: #f8f9fa;
+  --accent-color: limegreen;
+      --font-stack: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+    /* Splash screen full-page overlay */
+    #splash-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      flex-direction: column;
+      font-family: monospace;
+      color: var(--accent-color);
+    }
+
+    .splash-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .splash-content img {
+      width: 300px;
+      max-width: 80vw;
+      animation: glow 2s infinite alternate;
+      margin-bottom: 30px;
+    }
+
+    @keyframes glow {
+      from {
+        filter: drop-shadow(0 0 5px var(--accent-color));
+      }
+      to {
+        filter: drop-shadow(0 0 25px var(--accent-color));
+      }
+    }
+
+    .progress-container {
+      width: 300px;
+      max-width: 90vw;
+      height: 20px;
+      border: 2px solid var(--accent-color);
+      margin-bottom: 20px;
+    }
+
+    #progress-bar {
+      height: 100%;
+      width: 0%;
+      background-color: var(--accent-color);
+      transition: width 0.1s ease-in-out;
+    }
+
+    #loading-text {
+      font-size: 1.2em;
+      text-align: center;
+    }
+
+    /* Carousel Styling */
+    .carousel {
+      max-width: 1200px;
+      margin: 2rem auto;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+      position: relative;
+    }
+
+    .carousel-inner {
+      background: var(--secondary-color);
+      aspect-ratio: 16 / 9;
+      max-height: 60vh;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .carousel-item {
+      position: relative;
+      transition: transform 0.6s ease-in-out;
+      width: 100%;
+      height: 100%;
+    }
+
+    .carousel-item img {
+      /* width: 100%;
+      height: 100%; */
+      max-height: 700px;
+      /* max-width: 500px; */
+      width: 100%;
+      object-fit: contain;
+      object-position: center;
+    
+      border-radius: 15px;
+      transition: transform 0.3s ease;
+    }
+
+    .carousel-item img:hover {
+      transform: scale(1.05);
+    }
+
+    .carousel-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.7));
+      z-index: 1;
+    }
+
+    .carousel-caption {
+      z-index: 2;
+      background: rgba(0, 0, 0, 0.7);
+      border-radius: 10px;
+      padding: 1rem;
+      bottom: 2rem;
+      transition: opacity 0.5s ease;
+      text-align: center;
+    }
+
+    .carousel-caption h5 {
+      font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+      font-weight: 700;
+      color: var(--text-color);
+      margin-bottom: 0.5rem;
+    }
+
+    .carousel-caption p {
+      font-size: clamp(0.9rem, 2vw, 1.1rem);
+      color: var(--text-color);
+      margin-bottom: 1rem;
+    }
+
+    .carousel-caption .btn {
+      background: var(--primary-color);
+      border: none;
+      font-size: clamp(0.8rem, 1.8vw, 1rem);
+      padding: 0.5rem 1rem;
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    .carousel-caption .btn:hover {
+      background: var(--accent-color);
+      transform: translateY(-2px);
+    }
+
+    .carousel-control-prev, .carousel-control-next {
+      width: 10%;
+      background: rgba(0, 0, 0, 0.4);
+      transition: background 0.3s ease;
+    }
+
+    .carousel-control-prev:hover, .carousel-control-next:hover {
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .carousel-control-prev-icon, .carousel-control-next-icon {
+      width: 3rem;
+      height: 3rem;
+      background-size: 50%;
+      transition: transform 0.3s ease;
+    }
+
+    .carousel-control-prev:hover .carousel-control-prev-icon,
+    .carousel-control-next:hover .carousel-control-next-icon {
+      transform: scale(1.2);
+    }
+
+    .carousel-indicators {
+      bottom: 10px;
+      z-index: 2;
+    }
+
+    .carousel-indicators [data-bs-target] {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: var(--text-color);
+      opacity: 0.5;
+      transition: opacity 0.3s ease, background 0.3s ease;
+    }
+
+    .carousel-indicators .active {
+      opacity: 1;
+      background-color: var(--primary-color);
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+      .carousel {
+        margin: 1rem auto;
+      }
+
+      .carousel-inner {
+        max-height: 40vh;
+      }
+
+      .carousel-caption {
+        bottom: 1rem;
+        padding: 0.5rem;
+      }
+
+      .carousel-caption h5 {
+        font-size: clamp(1rem, 2vw, 1.4rem);
+      }
+
+      .carousel-caption p {
+        font-size: clamp(0.8rem, 1.8vw, 0.9rem);
+      }
+
+      .carousel-caption .btn {
+        font-size: clamp(0.7rem, 1.5vw, 0.85rem);
+        padding: 0.4rem 0.8rem;
+      }
+
+      .carousel-control-prev-icon, .carousel-control-next-icon {
+        width: 2rem;
+        height: 2rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .carousel-inner {
+        max-height: 30vh;
+      }
+
+      .carousel-caption {
+        display: block !important;
+      }
+
+      .carousel-caption p {
+        display: none;
+      }
+    }
+
+
+body {
+      background: linear-gradient(135deg, #f8ffec 0%, #f8f9fa 100%);
+    }
+    .roadmap-step {
+      border-left: 4px solid #198754;
+      padding-left: 1.5rem;
+      margin-bottom: 2rem;
+      position: relative;
+    }
+    .roadmap-step::before {
+      content: "";
+      position: absolute;
+      left: -12px;
+      top: 10px;
+      width: 20px;
+      height: 20px;
+      background: #198754;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 2px #198754;
+    }
+    .roadmap-icon {
+      font-size: 1.5rem;
+      color: #198754;
+      margin-right: 0.5rem;
+    }
+    .roadmap-title {
+      font-weight: bold;
+      color: #198754;
+    }
+    .roadmap-tip {
+      background: linear-gradient(90deg, #198754 0%, #43cea2 100%);
+      color: #fff;
+      border-radius: 8px;
+      padding: 1rem;
+      font-size: 1.1rem;
+      margin-top: 2rem;
+      box-shadow: 0 2px 8px rgba(33, 37, 41, 0.08);
+}
+
+

@@ -1,0 +1,39 @@
+body {
+      background: linear-gradient(135deg, #e9f7ef 0%, #f8f9fa 100%);
+    }
+    .roadmap-step {
+      border-left: 4px solid #198754;
+      padding-left: 1.5rem;
+      margin-bottom: 2rem;
+      position: relative;
+    }
+    .roadmap-step::before {
+      content: "";
+      position: absolute;
+      left: -12px;
+      top: 10px;
+      width: 20px;
+      height: 20px;
+      background: #198754;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 2px #198754;
+    }
+    .roadmap-icon {
+      font-size: 1.5rem;
+      color: #198754;
+      margin-right: 0.5rem;
+    }
+    .roadmap-title {
+      font-weight: bold;
+      color: #198754;
+    }
+    .roadmap-tip {
+      background: linear-gradient(90deg, #198754 0%, #43cea2 100%);
+      color: #fff;
+      border-radius: 8px;
+      padding: 1rem;
+      font-size: 1.1rem;
+      margin-top: 2rem;
+      box-shadow: 0 2px 8px rgba(33, 37, 41, 0.08);
+    }

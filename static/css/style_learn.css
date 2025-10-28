@@ -1,0 +1,105 @@
+:root {
+            --primary-color: #198754;
+            --dark-bg: #212529;
+            --success-bg: #d4edda;
+        }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+            font-family: 'Inter', system-ui, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9f7ef 100%);
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .content {
+            flex: 1 0 auto;
+        }
+
+        .resource-card {
+            border-left: 4px solid var(--primary-color);
+            box-shadow: 0 2px 8px rgba(33,37,41,0.08);
+            margin-bottom: 2rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+
+        .resource-title {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .resource-link {
+            text-decoration: underline;
+            color: var(--primary-color);
+            transition: color 0.3s ease;
+        }
+
+        .resource-link:hover {
+            color: #155724;
+        }
+
+        footer {
+            flex-shrink: 0;
+            background-color: var(--dark-bg);
+            padding: 2rem 0;
+        }
+
+        footer .container {
+            max-width: 100%;
+            padding: 0 1rem;
+        }
+
+        footer h5 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        footer a {
+            transition: color 0.3s ease;
+        }
+
+        footer a:hover {
+            color: var(--primary-color) !important;
+            text-decoration: none;
+        }
+
+        footer .fs-4 {
+            font-size: 1.5rem !important;
+        }
+
+        @media (max-width: 576px) {
+            footer {
+                padding: 1.5rem 0;
+            }
+
+            footer h5 {
+                font-size: 1rem;
+            }
+
+            footer .fs-4 {
+                font-size: 1.25rem !important;
+            }
+
+            footer .container {
+                padding: 0 0.75rem;
+            }
+
+            footer a {
+                margin: 0 0.5rem;
+            }
+
+            footer p, footer .mt-3 {
+                font-size: 0.9rem;
+            }
+}

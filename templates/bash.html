@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Bash Roadmap for Cybersecurity</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <!-- Navbar (reuse from index.html for consistency) -->
+  <nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
+    <div class="container-fluid d-flex">
+      <a class="navbar-brand fw-bold text-success" href="/index">CipherBroker</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li><a class="btn btn-outline-success me-2" href="/index">Home</a></li>
+          <li><a class="btn btn-outline-success me-2" href="/contactus">Contact Us</a></li>
+          <!-- <li><button class="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#signupModal">Sign Up</button></li> -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Courses
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="/python">Python</a></li>
+              <li><a class="dropdown-item active" href="/bash">Bash Scripting</a></li>
+              <li><a class="dropdown-item" href="/cpp">C++ For Cybersecurity</a></li>
+              <li><a class="dropdown-item" href="/networking">Networking Basics</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="/learning_resources">Learning Resources</a></li>
+            </ul>
+          </li>
+        </ul>
+        <form class="d-flex" role="search">
+          <input class="form-control me-2" type="search" placeholder="Search"/>
+          <button class="btn btn-outline-success" type="submit">Search</button>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-5">
+    <h2 class="text-success mb-5 text-center display-5 fw-bold">
+      <i class="bi bi-terminal"></i> Learn process automation with Bash scripting for cybersecurity
+    </h2>
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <div class="card shadow-lg border-0 mb-4">
+          <div class="card-body bg-white">
+            <div class="roadmap-step">
+              <span class="roadmap-icon"><i class="bi bi-terminal"></i></span>
+              <span class="roadmap-title">Bash Basics</span>
+              <ul>
+                <li>Shell navigation &amp; basic commands (<code>ls</code>, <code>cd</code>, <code>pwd</code>, <code>cat</code>)</li>
+                <li>File operations (<code>cp</code>, <code>mv</code>, <code>rm</code>, <code>touch</code>)</li>
+                <li>Permissions (<code>chmod</code>, <code>chown</code>)</li>
+              </ul>
+            </div>
+            <div class="roadmap-step">
+              <span class="roadmap-icon"><i class="bi bi-file-earmark-code"></i></span>
+              <span class="roadmap-title">Scripting Fundamentals</span>
+              <ul>
+                <li>Writing and executing scripts (<code>.sh</code> files)</li>
+                <li>Variables, quoting, and escaping</li>
+                <li>Input/output and redirection (<code>&gt;</code>, <code>&lt;</code>, <code>|</code>)</li>
+              </ul>
+            </div>
+            <div class="roadmap-step">
+              <span class="roadmap-icon"><i class="bi bi-arrow-repeat"></i></span>
+              <span class="roadmap-title">Control Structures</span>
+              <ul>
+                <li>Conditional statements (<code>if</code>, <code>elif</code>, <code>else</code>)</li>
+                <li>Loops (<code>for</code>, <code>while</code>, <code>until</code>)</li>
+                <li>Functions in Bash</li>
+              </ul>
+            </div>
+            <div class="roadmap-step">
+              <span class="roadmap-icon"><i class="bi bi-hdd-network"></i></span>
+              <span class="roadmap-title">System &amp; Network Automation</span>
+              <ul>
+                <li>Automate backups and system updates</li>
+                <li>Network scanning with <code>nmap</code> and <code>netcat</code></li>
+                <li>Log analysis and monitoring</li>
+              </ul>
+            </div>
+            <div class="roadmap-step">
+              <span class="roadmap-icon"><i class="bi bi-shield-lock"></i></span>
+              <span class="roadmap-title">Security &amp; Hardening</span>
+              <ul>
+                <li>Find and fix vulnerabilities with scripts</li>
+                <li>Automate firewall rules (<code>iptables</code>)</li>
+                <li>Detect suspicious activity</li>
+              </ul>
+            </div>
+            <div class="roadmap-step">
+              <span class="roadmap-icon"><i class="bi bi-bug"></i></span>
+              <span class="roadmap-title">Incident Response &amp; Forensics</span>
+              <ul>
+                <li>Collect system info and evidence</li>
+                <li>Automate malware scanning</li>
+                <li>Parse logs for indicators of compromise</li>
+              </ul>
+            </div>
+            <div class="roadmap-step">
+              <span class="roadmap-icon"><i class="bi bi-lightbulb"></i></span>
+              <span class="roadmap-title">Projects &amp; Practice</span>
+              <ul>
+                <li>Write a backup automation script</li>
+                <li>Automate vulnerability scans</li>
+                <li>Participate in CTFs &amp; scripting challenges</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="roadmap-tip text-center">
+          <i class="bi bi-stars"></i>
+          <strong>Tip:</strong> Practice scripting daily, read open-source Bash scripts, and automate real-world tasks to reinforce your learning.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer (reuse from index.html for consistency) -->
+  <footer class="bg-dark text-light py-4 mt-5">
+    <div class="container text-center">
+      <h5 class="mb-3">Connect with me</h5>
+      <a href="https://www.instagram.com/soumyajit0009/" target="_blank" class="mx-2 text-light fs-4" title="Instagram">
+        <i class="bi bi-instagram"></i>
+      </a>
+      <a href="https://www.facebook.com/profile.php?id=61564862691463" target="_blank" class="mx-2 text-light fs-4" title="Facebook">
+        <i class="bi bi-facebook"></i>
+      </a>
+      <a href="https://github.com/Soumyajit10092005" target="_blank" class="mx-2 text-light fs-4" title="GitHub">
+        <i class="bi bi-github"></i>
+      </a>
+      <div class="mt-3">
+        <i class="bi bi-envelope-fill"></i>
+        <a href="mailto:cyberwizard2005@gmail.com" class="ms-2 text-light text-decoration-underline">cyberwizard2005@gmail.com</a>
+      </div>
+      <p class="mt-3 mb-0">&copy; 2025 CipherBroker. All rights reserved.</p>
+    </div>
+  </footer>
+
+  {% if message_html %}
+  <!-- Message Modal -->
+  <div class="modal fade" id="messageModal" tabindex="-1" aria-labelledby="messageModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-body">
+          {{ message_html|safe }}
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      {% if show_otp_modal %}
+        var otpModal = new bootstrap.Modal(document.getElementById('otpModal'));
+        otpModal.show();
+      {% endif %}
+      {% if message_html %}
+        var messageModal = new bootstrap.Modal(document.getElementById('messageModal'));
+        messageModal.show();
+      {% endif %}
+    });
+  </script>
+</body>
+</html>

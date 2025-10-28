@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Welcome to CipherBroker - Learn cybersecurity with courses on Python, Bash, C++, Networking, and more.">
+    <title>CipherBroker</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- SPLASH SCREEN -->
+    <div id="splash-screen" role="region" aria-label="Loading splash screen">
+        <div class="splash-content">
+            <img src="{{ url_for('static', filename='images/msfvenom.png') }}" alt="CipherBroker Logo" />
+            <div class="progress-container">
+                <div id="progress-bar"></div>
+            </div>
+            <p id="loading-text">Initializing...</p>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div id="main-content" style="display: none;">
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
+            <div class="container-fluid">
+                <a class="navbar-brand fw-bold text-success" href="/index">CipherBroker</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="btn btn-outline-success me-2 active" href="/index" aria-current="page">Home</a></li>
+                        <li class="nav-item"><a class="btn btn-outline-success me-2" href="/contactus">Contact Us</a></li>
+                        <li class="nav-item"><button class="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#signupModal">Sign Up</button></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Courses
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="/python">Python</a></li>
+                                <li><a class="dropdown-item" href="/bash">Bash Scripting</a></li>
+                                <li><a class="dropdown-item" href="/cpp">C++ For Cybersecurity</a></li>
+                                <li><a class="dropdown-item" href="/networking">Networking Basics</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="/learning_resources">Learning Resources</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <form id="search-form" class="d-flex" role="search" aria-label="Site search">
+                        <input id="search-input" class="form-control me-2" type="search" placeholder="Search courses..." aria-label="Search" required />
+                        <button class="btn btn-outline-success" type="submit">Search</button>
+                    </form>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Signup Modal -->
+        <div class="modal fade" id="signupModal" tabindex="-1" aria-labelledby="signupModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="signupModalLabel">Get a CipherBroker Account</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="signupForm" method="POST" action="/signup">
+                            {% if csrf_token is defined %}
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            {% endif %}
+                            <div class="mb-3">
+                                <label for="signupEmail" class="form-label">Email address</label>
+                                <input type="email" class="form-control" id="signupEmail" name="signup_email" aria-describedby="signupEmailHelp" required />
+                                <div id="signupEmailHelp" class="form-text">We'll never share your email with anyone else.</div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="signupPassword" class="form-label">Create Password</label>
+                                <input type="password" class="form-control" id="signupPassword" name="signup_password" minlength="8" required />
+                                <div id="signupPasswordHelp" class="form-text">Password must be at least 8 characters long.</div>
+                            </div>
+                            <input type="hidden" name="next_page" value="index">
+                            <div class="modal-footer">
+                                <button type="submit" class="btn btn-success w-100">Enter Credentials</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- OTP Success Modal -->
+        <div class="modal fade" id="otpSuccessModal" tabindex="-1" aria-labelledby="otpSuccessModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-sm">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        <i class="bi bi-check-circle-fill success-icon"></i>
+                        <h5 class="mt-3">OTP Sent Successfully!</h5>
+                        <p>Please check your email for the OTP.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- OTP Modal -->
+        <div class="modal fade" id="otpModal" tabindex="-1" aria-labelledby="otpModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <form id="otpForm" method="POST" action="/verify_otp">
+                        {% if csrf_token is defined %}
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        {% endif %}
+                        <div class="modal-header">
+                            <h1 class="modal-title fs-5" id="otpModalLabel">OTP Verification</h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="mb-3">
+                                <label for="otpInput" class="form-label">Enter the OTP sent to your email</label>
+                                <input type="text" class="form-control" id="otpInput" name="otp" maxlength="6" pattern="\d{6}" aria-describedby="otpHelp" required />
+                                <div id="otpHelp" class="form-text">Enter the 6-digit OTP sent to your email.</div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="submit" class="btn btn-success w-100">Verify OTP & Sign Up</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+        </div>
+
+        <!-- Carousel -->
+        <div id="carouselExampleAutoplaying" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                <button type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide-to="3" aria-label="Slide 4"></button>
+                <button type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide-to="4" aria-label="Slide 5"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="{{ url_for('static', filename='images/python_for_hackers_960px.png') }}" class="d-block w-100" alt="Python Hacking Course">
+                </div>
+                <div class="carousel-item">
+                    <img src="{{ url_for('static', filename='images/shell_hack.png') }}" class="d-block w-100" alt="Bash Scripting Course">
+                </div>
+                <div class="carousel-item">
+                    <img src="{{ url_for('static', filename='images/cyber.png') }}" class="d-block w-100" alt="Cybersecurity Course">
+                </div>
+                <div class="carousel-item">
+                    <img src="{{ url_for('static', filename='images/networking.png') }}" class="d-block w-100" alt="Networking Course">
+                </div>
+                <div class="carousel-item">
+                    <img src="{{ url_for('static', filename='images/linux.png') }}" class="d-block w-100" alt="Linux Security Course">
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+
+        <!-- Content Cards -->
+        <div class="container my-4">
+            <div class="row mb-2">
+                <div class="col-md-6">
+                    <div class="row g-0 border rounded overflow-hidden flex-md-row mb-4 shadow-sm h-md-250 position-relative">
+                        <div class="col p-4 d-flex flex-column position-static">
+                            <strong class="d-inline-block mb-2 text-primary-emphasis">Founder of DEF CON and Black Hat</strong>
+                            <h3 class="mb-0">Jeff Moss</h3>
+                            <p class="card-text mb-auto my-3">
+                                I’m Jeff Moss. I’m known as the Dark Tangent... I’m probably best known for starting DEFCON and the Black Hat security conferences... I was a professional penetration tester before that term was invented... It was something I fell into doing.
+                            </p>
+                        </div>
+                        <div class="col-auto d-lg-block">
+                            <img class="bd-placeholder-img" height="250" width="200" src="{{ url_for('static', filename='images/jeff') }}" alt="Jeff Moss" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="row g-0 border rounded overflow-hidden flex-md-row mb-4 shadow-sm h-md-250 position-relative">
+                        <div class="col p-4 d-flex flex-column position-static">
+                            <strong class="d-inline-block mb-2 text-success-emphasis">Software Engineer</strong>
+                            <h3 class="mb-0">Chris Putnam</h3>
+                            <p class="mb-auto my-3">
+                                Sometimes breaking the rules helps build better ones.
+                            </p>
+                        </div>
+                        <div class="col-auto d-lg-block">
+                            <img class="bd-placeholder-img" height="250" width="200" src="{{ url_for('static', filename='images/chiris') }}" alt="Chris Putnam" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container my-4">
+            <div class="row mb-2">
+                <div class="col-md-6">
+                    <div class="row g-0 border rounded overflow-hidden flex-md-row mb-4 shadow-sm h-md-250 position-relative">
+                        <div class="col p-4 d-flex flex-column position-static">
+                            <strong class="d-inline-block mb-2 text-primary-emphasis">Security Researcher & Consultant</strong>
+                            <h3 class="mb-0">Kevin Mitnick</h3>
+                            <p class="card-text mb-auto my-3">
+                                Companies spend millions of dollars on firewalls, encryption and secure access devices, and it’s money wasted because none of these measures address the weakest link in the security chain — the people who use, administer and operate computer systems
+                            </p>
+                        </div>
+                        <div class="col-auto d-lg-block">
+                            <img class="bd-placeholder-img" height="250" width="200" src="{{ url_for('static', filename='images/kevin.jpeg') }}" alt="Kevin Mitnick" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="row g-0 border rounded overflow-hidden flex-md-row mb-4 shadow-sm h-md-250 position-relative">
+                        <div class="col p-4 d-flex flex-column position-static">
+                            <strong class="d-inline-block mb-2 text-success-emphasis">Creator of first Internet worm (Morris worm)</strong>
+                            <h3 class="mb-0">Robert Tappan Morris</h3>
+                            <p class="mb-auto my-3">
+                                I don't consider myself a malicious hacker. I was experimenting. The result was unexpected.
+                            </p>
+                        </div>
+                        <div class="col-auto d-lg-block">
+                            <img class="bd-placeholder-img" height="250" width="200" src="{{ url_for('static', filename='images/morris') }}" alt="Robert Tappan Morris" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="bg-dark text-light py-4">
+            <div class="container text-center">
+                <h5 class="mb-3">Connect with Us</h5>
+                <a href="https://www.instagram.com/soumyajit0009/" target="_blank" class="mx-2 text-light fs-4" title="Instagram" aria-label="Follow us on Instagram">
+                    <i class="bi bi-instagram"></i>
+                </a>
+                <a href="https://www.facebook.com/profile.php?id=61564862691463" target="_blank" class="mx-2 text-light fs-4" title="Facebook" aria-label="Follow us on Facebook">
+                    <i class="bi bi-facebook"></i>
+                </a>
+                <a href="https://github.com/Soumyajit10092005" target="_blank" class="mx-2 text-light fs-4" title="GitHub" aria-label="Visit our GitHub">
+                    <i class="bi bi-github"></i>
+                </a>
+                <div class="mt-3">
+                    <i class="bi bi-envelope-fill"></i>
+                    <a href="mailto:cyberwizard2005@gmail.com" class="ms-2 text-light text-decoration-underline">cyberwizard2005@gmail.com</a>
+                </div>
+                <p class="mt-3 mb-0">&copy; 2025 CipherBroker. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const signupForm = document.getElementById('signupForm');
+            const otpForm = document.getElementById('otpForm');
+            const otpModal = new bootstrap.Modal(document.getElementById('otpModal'), { backdrop: 'static' });
+            const otpSuccessModal = new bootstrap.Modal(document.getElementById('otpSuccessModal'), { backdrop: 'static' });
+            const messageModalElement = document.getElementById('messageModal');
+            const spinner = document.querySelector('.loading-spinner');
+            let isOtpSubmitting = false;
+
+            if (messageModalElement) {
+                const messageModal = new bootstrap.Modal(messageModalElement, { backdrop: 'static' });
+                messageModal.show();
+            }
+
+            signupForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                spinner.style.display = 'block';
+
+                const email = signupForm.querySelector('#signupEmail').value;
+                const password = signupForm.querySelector('#signupPassword').value;
+
+                if (!email || !password || password.length < 8) {
+                    alert('Please provide a valid email and a password with at least 8 characters.');
+                    spinner.style.display = 'none';
+                    return;
+                }
+
+                try {
+                    const formData = new FormData(signupForm);
+                    const response = await fetch('/signup', {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    spinner.style.display = 'none';
+                    const result = await response.json();
+
+                    if (result.status === 'otp_sent') {
+                        otpSuccessModal.show();
+                        setTimeout(() => {
+                            otpSuccessModal.hide();
+                            otpModal.show();
+                        }, 2000);
+                    } else if (result.status === 'error') {
+                        alert('❌ ' + result.message);
+                    } else {
+                        alert('⚠️ Unexpected response.');
+                    }
+                } catch {
+                    spinner.style.display = 'none';
+                    alert('⚠️ Could not send signup request.');
+                }
+            });
+
+            otpForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (isOtpSubmitting) return;
+                isOtpSubmitting = true;
+                spinner.style.display = 'block';
+
+                const otp = otpForm.querySelector('#otpInput').value;
+
+                if (!otp.match(/^\d{6}$/)) {
+                    alert('Please enter a valid 6-digit OTP.');
+                    spinner.style.display = 'none';
+                    isOtpSubmitting = false;
+                    return;
+                }
+
+                try {
+                    const formData = new FormData(otpForm);
+                    const response = await fetch('/verify_otp', {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    spinner.style.display = 'none';
+                    const result = await response.json();
+
+                    if (result.status === 'success') {
+                        otpForm.reset();
+                        otpModal.hide();
+                        alert('🎉 OTP verified successfully. You are now signed up.');
+                        window.location.assign('/index');
+                    } else {
+                        alert('❌ ' + result.message);
+                        isOtpSubmitting = false;
+                    }
+                } catch {
+                    spinner.style.display = 'none';
+                    alert('⚠️ Error during OTP verification.');
+                    isOtpSubmitting = false;
+                }
+            });
+
+            const searchForm = document.querySelector('#search-form');
+            const searchInput = document.querySelector('#search-input');
+
+            if (searchForm) {
+                searchForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    const query = searchInput.value.trim();
+                    if (!query) {
+                        alert("Please enter a search term.");
+                        return;
+                    }
+                    window.location.href = `/search?q=${encodeURIComponent(query)}`;
+                });
+            }
+
+            // Splash screen logic
+            const splashScreen = document.getElementById('splash-screen');
+            const mainContent = document.getElementById('main-content');
+            const hasShownSplash = sessionStorage.getItem('hasShownSplash');
+            const isEntryPage = window.location.pathname === '/index' || window.location.pathname === '/';
+            const referrer = document.referrer;
+            const currentOrigin = window.location.origin;
+
+            if (isEntryPage && !hasShownSplash && (!referrer || !referrer.startsWith(currentOrigin))) {
+                sessionStorage.setItem('hasShownSplash', 'true');
+                let progress = 0;
+                const interval = setInterval(() => {
+                    progress += 1;
+                    document.getElementById("progress-bar").style.width = `${progress}%`;
+                    document.getElementById("loading-text").innerText = `Initializing... ${progress}%`;
+
+                    if (progress >= 100) {
+                        clearInterval(interval);
+                        splashScreen.style.opacity = '0';
+                        setTimeout(() => {
+                            splashScreen.setAttribute('hidden', 'true');
+                            mainContent.style.display = 'block';
+                        }, 500);
+                    }
+                }, 30);
+            } else {
+                splashScreen.setAttribute('hidden', 'true');
+                mainContent.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

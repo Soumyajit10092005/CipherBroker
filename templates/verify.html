@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify OTP</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container mt-5">
+  <h3>Enter the OTP sent to {{ session.email }}</h3>
+  <form method="POST">
+    <input type="text" name="otp" class="form-control w-50" placeholder="Enter OTP" required>
+    <button type="submit" class="btn btn-success mt-3">Verify OTP</button>
+  </form>
+  <br>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }}">{{ message }}</div>
+    {% endfor %}
+  {% endwith %}
+</body>
+</html>
